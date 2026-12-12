@@ -24,17 +24,17 @@ class LLMStream:
         self.messages = messages
         self.result: LLMResult | None = None
 
-    def __iter__(self) -> Iterator[LLMResult]:
+    def __iter__(self) -> Iterator[str]:
         chunks = []
         try:
-            for chunk in self._response:
+            for chunk in self.response:
                 chunks.append(chunk)
-                if chunk.choices[0].data.content:
+                if chunk.choices and chunk.choices[0].delta.content:
                     yield chunk.choices[0].delta.content
 
-            full = litellm.stream_chunk_builder(chunks, messages=self._messages)
+            full = litellm.stream_chunk_builder(chunks, messages=self.messages)
         except Exception as error:
-            raise LLMError(f"LLM stream failed: {error}")
+            raise LLMError(f"LLM stream failed: {error}") from error
 
         if full is None or not full.choices[0].message.content:
             raise LLMError("LLM returned an empty answer")

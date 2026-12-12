@@ -7,7 +7,7 @@ class ConversationService:
     def __init__(self, repository: ConversationRepository) -> None:
         self.repository = repository
 
-    def get_conversations(self) -> list[ConversationRepository]:
+    def get_conversations(self) -> list[ConversationRead]:
         conversations = self.repository.get_all()
         return [ConversationRead.model_validate(c) for c in conversations]
 

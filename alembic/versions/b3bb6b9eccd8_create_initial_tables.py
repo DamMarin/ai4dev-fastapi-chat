@@ -1,8 +1,8 @@
 """create initial tables
 
-Revision ID: 775706372c90
-Revises: 1b110bac7ba5
-Create Date: 2026-12-05 10:34:57.096126
+Revision ID: b3bb6b9eccd8
+Revises: 
+Create Date: 2026-12-12 06:33:43.937510
 
 """
 from typing import Sequence, Union
@@ -12,8 +12,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '775706372c90'
-down_revision: Union[str, Sequence[str], None] = '1b110bac7ba5'
+revision: str = 'b3bb6b9eccd8'
+down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
@@ -24,6 +24,7 @@ def upgrade() -> None:
     op.create_table('conversations',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('title', sa.String(length=200), nullable=False),
+    sa.Column('description', sa.String(length=500), nullable=True),
     sa.Column('model', sa.String(length=100), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.PrimaryKeyConstraint('id')
@@ -32,9 +33,10 @@ def upgrade() -> None:
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('conversation_id', sa.Integer(), nullable=False),
     sa.Column('role', sa.Text(), nullable=False),
+    sa.Column('content', sa.Text(), nullable=False),
     sa.Column('prompt_tokens', sa.Integer(), nullable=True),
     sa.Column('completion_tokens', sa.Integer(), nullable=True),
-    sa.Column('cost', sa.Numeric(precision=16, scale=10), nullable=False),
+    sa.Column('cost', sa.Numeric(precision=16, scale=10), nullable=True),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.ForeignKeyConstraint(['conversation_id'], ['conversations.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')

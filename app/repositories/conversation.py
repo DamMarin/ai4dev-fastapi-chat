@@ -1,4 +1,3 @@
-from openai.types.conversations import conversation
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -22,6 +21,6 @@ class ConversationRepository:
         self.session.refresh(conversation)
         return conversation
 
-    def delete(self, conversation_id: Conversation) -> None:
+    def delete(self, conversation: Conversation) -> None:
         self.session.delete(conversation)
         self.session.commit()
