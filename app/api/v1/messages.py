@@ -1,10 +1,9 @@
-from fastapi import APIRouter, HTTPException
-from starlette import status
-from starlette.responses import StreamingResponse
+from fastapi import APIRouter, HTTPException, status
+from fastapi.responses import StreamingResponse
 
 from app.api.deps import MessageServiceDep
 from app.clients.llm import LLMError
-from app.schemas.messages import MessageRead, MessageCreate
+from app.schemas.message import MessageRead, MessageCreate
 
 router = APIRouter(prefix="/conversations", tags=["messages"])
 
@@ -17,8 +16,8 @@ def get_messages(conversation_id: int, service: MessageServiceDep):
 
 @router.post(
     "/{conversation_id}/messages",
-    response_model=StreamingResponse,
-    responses= {
+    response_class=StreamingResponse,
+    responses={
         200: {"content": {"text/plain": {}}, "description": "The answer, streamed as text"},
         404: {"description": "Conversation not found"},
         502: {"description": "The LLM service failed"},

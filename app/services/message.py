@@ -4,7 +4,7 @@ from app.clients.llm import LLMClient, LLMStream
 from app.core.config import Settings, settings
 from app.models import Message
 from app.repositories.messages import MessageRepository
-from app.schemas.messages import MessageRead, MessageCreate
+from app.schemas.message import MessageRead, MessageCreate
 from app.services.conversation import ConversationService
 
 SYSTEM_PROMPT= "Είσαι ένας φιλικός οδηγός. Απαντάς στα ελληνικά, σύντομα και καθαρά"
@@ -37,7 +37,7 @@ class MessageService:
 
         llm_messages = [{"role": "system", "content": SYSTEM_PROMPT}]
         llm_messages += [{"role": m.role, "content": m.content} for m in history]
-        llm_messages.append = [{"role": "user", "content": data.content}]
+        llm_messages += [{"role": "user", "content": data.content}]
 
         self.repository.release_connection()
 
